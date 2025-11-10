@@ -37,7 +37,7 @@ public class BuildingRepositoryImpl implements BuildingRepository {
 		String areaFrom = (String)params.get("areaFrom");
 		String areaTo = (String)params.get("areaTo");
 		if(StringUtil.checkString(areaFrom)||StringUtil.checkString(areaTo)) {
-			sql.append(" INNER JOIN rentarea ON rentarea.building_id = b.id ");
+			sql.append(" INNER JOIN rentarea ON rentarea.buildingId = b.id ");
 		}
 	}
 	
@@ -75,10 +75,10 @@ public class BuildingRepositoryImpl implements BuildingRepository {
 		String rentPriceFrom = (String)params.get("rentPriceFrom");
 		String rentPriceTo = (String)params.get("rentPriceTo");
 		if(StringUtil.checkString(rentPriceFrom)) {
-			where.append(" AND b.rent_price >= "+ rentPriceFrom);
+			where.append(" AND b.rentPrice >= "+ rentPriceFrom);
 		}
 		if(StringUtil.checkString(rentPriceTo)) {
-			where.append(" AND b.rent_price <= "+ rentPriceTo);
+			where.append(" AND b.rentPrice <= "+ rentPriceTo);
 		}
 		
 		if(typeCode!=null&&!typeCode.isEmpty()) {
@@ -92,8 +92,8 @@ public class BuildingRepositoryImpl implements BuildingRepository {
 	
 	@Override
 	public List<BuildingEntity> findAll(Map<String,Object>params,List<String> typeCode) {
-		StringBuilder sql = new StringBuilder("SELECT b.id, b.name,b.district_id,b.ward,b.road,b.numberOfBaseMents,b.floor_area,b.rent_price, "+
-				"b.manager_name,b.manager_phone,b.service_fee,b.brokerage_fee "+
+		StringBuilder sql = new StringBuilder("SELECT b.id, b.name,b.districtId,b.ward,b.road,b.numberOfBaseMents,b.floorArea,b.rentPrice, "+
+				"b.managerName,b.managerPhone,b.serviceFee,b.brokerageFee "+
 				"\nFROM building b "
 				);
 		joinTable(params, typeCode, sql);
@@ -110,16 +110,16 @@ public class BuildingRepositoryImpl implements BuildingRepository {
 				BuildingEntity building = new BuildingEntity();
 				building.setId(result.getString("id"));
 				building.setName(result.getNString("name"));
-				building.setDistrict_id(result.getString("district_id"));
+				building.setDistrictId(result.getString("districtId"));
 				building.setWard(result.getNString("ward"));
 				building.setRoad(result.getNString("road"));
 				building.setNumberOfBaseMents(result.getInt("numberOfBaseMents"));
-				building.setFloor_area(result.getDouble("floor_area"));
-				building.setRent_price(result.getDouble("rent_price"));
-				building.setManager_name(result.getNString("manager_name"));
-				building.setManager_phone(result.getString("manager_phone"));
-				building.setService_fee(result.getDouble("service_fee"));
-				building.setBrokerage_fee(result.getDouble("brokerage_fee"));
+				building.setFloorArea(result.getDouble("floorArea"));
+				building.setRentPrice(result.getDouble("rentPrice"));
+				building.setManagerName(result.getNString("managerName"));
+				building.setManagerPhone(result.getString("managerPhone"));
+				building.setServiceFee(result.getDouble("serviceFee"));
+				building.setBrokerageFee(result.getDouble("brokerageFee"));
 				list.add(building);
 			}
 		} catch (SQLException e) {
