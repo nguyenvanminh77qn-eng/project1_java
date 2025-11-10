@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,21 +26,18 @@ public class BuildingServiceImpl implements BuildingService{
 	private DistrictRepository districtRepository;
 	@Autowired
 	private RentAreaRepository rentAreaRepository;
+	@Autowired
+	private ModelMapper modelMapper;
 	@Override
 	public List<BuildingDTO> findAll(Map<String, Object> params, List<String> typeCode) {
 		// TODO Auto-generated method stub
 		List<BuildingDTO> list = new ArrayList<>();
 		List<BuildingEntity> listBuilding = buildingRepository.findAll(params, typeCode);
 		for(BuildingEntity item : listBuilding) {
-			BuildingDTO building = new BuildingDTO();
-			building.setName(item.getName());
-			building.setManagerName(item.getManager_name());
-			building.setManagerPhone(item.getManager_phone());
-			building.setFloorArea(item.getFloor_area());
-			building.setRentPrice(item.getRent_price());
-			building.setServiceFee(item.getService_fee());
-			building.setBrokerageFee(item.getBrokerage_fee());
-			DistrictEntity districtEntity = districtRepository.findNameById(item.getDistrict_id());
+			// ModelMapper
+			BuildingDTO building = modelMapper.map(item,BuildingDTO.class) ;
+			
+			DistrictEntity districtEntity = districtRepository.findNameById(item.getDistrictId());
 			building.setAddress(item.getWard()+", "+item.getRoad()+", "+districtEntity.getName());
 			List<RentAreaEntity> listRentArea = rentAreaRepository.findByBuildingId(item.getId());
 			String areaResult = listRentArea.stream().map(it->it.getValue().toString()).collect(Collectors.joining(","));
