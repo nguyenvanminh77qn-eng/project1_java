@@ -10,6 +10,9 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.javaweb.builder.BuildingSearchBuilder;
+import com.javaweb.converter.BuildingDTOConverter;
+import com.javaweb.converter.BuildingSearchBuilderConverter;
 import com.javaweb.model.BuildingDTO;
 import com.javaweb.repository.BuildingRepository;
 import com.javaweb.repository.DistrictRepository;
@@ -20,29 +23,27 @@ import com.javaweb.repository.entity.RentAreaEntity;
 import com.javaweb.service.BuildingService;
 @Service
 public class BuildingServiceImpl implements BuildingService{
+	
 	@Autowired
 	private BuildingRepository buildingRepository;
+	
 	@Autowired
-	private DistrictRepository districtRepository;
+	private BuildingSearchBuilderConverter buildingSearchBuilderConverter;
+	
 	@Autowired
-	private RentAreaRepository rentAreaRepository;
-	@Autowired
-	private ModelMapper modelMapper;
+	private BuildingDTOConverter buildingDTOConverter;
 	@Override
 	public List<BuildingDTO> findAll(Map<String, Object> params, List<String> typeCode) {
-		// TODO Auto-generated method stub
+		
+		
+		//BuildingSearchBuilderConverter
+		BuildingSearchBuilder buildingSearchBuilder = buildingSearchBuilderConverter.toBuildingSearchBuilder(params, typeCode);
 		List<BuildingDTO> list = new ArrayList<>();
-		List<BuildingEntity> listBuilding = buildingRepository.findAll(params, typeCode);
+		List<BuildingEntity> listBuilding = buildingRepository.findAll(buildingSearchBuilder);
 		for(BuildingEntity item : listBuilding) {
 			// ModelMapper
-			BuildingDTO building = modelMapper.map(item,BuildingDTO.class) ;
-			
-			DistrictEntity districtEntity = districtRepository.findNameById(item.getDistrictId());
-			building.setAddress(item.getWard()+", "+item.getRoad()+", "+districtEntity.getName());
-			List<RentAreaEntity> listRentArea = rentAreaRepository.findByBuildingId(item.getId());
-			String areaResult = listRentArea.stream().map(it->it.getValue().toString()).collect(Collectors.joining(","));
-			building.setRentArea(areaResult);
-			list.add(building);
+			BuildingDTO buildingDTO = buildingDTOConverter.toBuildingDTO(item);
+			list.add(buildingDTO);
 	}
 		return list;
 }
