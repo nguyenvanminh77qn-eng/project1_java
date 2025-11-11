@@ -5,30 +5,28 @@ import java.util.Date;
 public class BuildingEntity {
 	private String id;
 	private String name;
-	private String district_id;
+	private String districtId;
 	private String ward;
 	private String road;
 	private String structure;
 	private Integer numberOfBaseMents;
-	private Double floor_area;
+	private Double floorArea;
 	private String direct;
 	private Integer rank;
-	private Double rent_price;
-	private String price_despcription;
-	private Double service_fee;
-	private Double car_fee;
-	private Double overtime_fee;
-	private Double electricity_bill;
+	private Double rentPrice;
+	private String priceDespcription;
+	private Double serviceFee;
+	private Double carFee;
+	private Double overtimeFee;
+	private Double electricityBill;
 	private Double deposit;
 	private Double payment;
-	private Integer rental_period;
-	private Date decorating_time;
-	private String manager_name;
-	private String manager_phone;
-	private Double brokerage_fee;
+	private Integer rentalPeriod;
+	private Date decoratingTime;
+	private String managerName;
+	private String managerPhone;
+	private Double brokerageFee;
 	private String note;
-	
-	
 	public String getId() {
 		return id;
 	}
@@ -41,11 +39,11 @@ public class BuildingEntity {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public String getDistrict_id() {
-		return district_id;
+	public String getDistrictId() {
+		return districtId;
 	}
-	public void setDistrict_id(String district_id) {
-		this.district_id = district_id;
+	public void setDistrictId(String districtId) {
+		this.districtId = districtId;
 	}
 	public String getWard() {
 		return ward;
@@ -71,11 +69,11 @@ public class BuildingEntity {
 	public void setNumberOfBaseMents(Integer numberOfBaseMents) {
 		this.numberOfBaseMents = numberOfBaseMents;
 	}
-	public Double getFloor_area() {
-		return floor_area;
+	public Double getFloorArea() {
+		return floorArea;
 	}
-	public void setFloor_area(Double floor_area) {
-		this.floor_area = floor_area;
+	public void setFloorArea(Double floorArea) {
+		this.floorArea = floorArea;
 	}
 	public String getDirect() {
 		return direct;
@@ -89,41 +87,41 @@ public class BuildingEntity {
 	public void setRank(Integer rank) {
 		this.rank = rank;
 	}
-	public Double getRent_price() {
-		return rent_price;
+	public Double getRentPrice() {
+		return rentPrice;
 	}
-	public void setRent_price(Double rent_price) {
-		this.rent_price = rent_price;
+	public void setRentPrice(Double rentPrice) {
+		this.rentPrice = rentPrice;
 	}
-	public String getPrice_despcription() {
-		return price_despcription;
+	public String getPriceDespcription() {
+		return priceDespcription;
 	}
-	public void setPrice_despcription(String price_despcription) {
-		this.price_despcription = price_despcription;
+	public void setPriceDespcription(String priceDespcription) {
+		this.priceDespcription = priceDespcription;
 	}
-	public Double getService_fee() {
-		return service_fee;
+	public Double getServiceFee() {
+		return serviceFee;
 	}
-	public void setService_fee(Double service_fee) {
-		this.service_fee = service_fee;
+	public void setServiceFee(Double serviceFee) {
+		this.serviceFee = serviceFee;
 	}
-	public Double getCar_fee() {
-		return car_fee;
+	public Double getCarFee() {
+		return carFee;
 	}
-	public void setCar_fee(Double car_fee) {
-		this.car_fee = car_fee;
+	public void setCarFee(Double carFee) {
+		this.carFee = carFee;
 	}
-	public Double getOvertime_fee() {
-		return overtime_fee;
+	public Double getOvertimeFee() {
+		return overtimeFee;
 	}
-	public void setOvertime_fee(Double overtime_fee) {
-		this.overtime_fee = overtime_fee;
+	public void setOvertimeFee(Double overtimeFee) {
+		this.overtimeFee = overtimeFee;
 	}
-	public Double getElectricity_bill() {
-		return electricity_bill;
+	public Double getElectricityBill() {
+		return electricityBill;
 	}
-	public void setElectricity_bill(Double electricity_bill) {
-		this.electricity_bill = electricity_bill;
+	public void setElectricityBill(Double electricityBill) {
+		this.electricityBill = electricityBill;
 	}
 	public Double getDeposit() {
 		return deposit;
@@ -137,35 +135,35 @@ public class BuildingEntity {
 	public void setPayment(Double payment) {
 		this.payment = payment;
 	}
-	public Integer getRental_period() {
-		return rental_period;
+	public Integer getRentalPeriod() {
+		return rentalPeriod;
 	}
-	public void setRental_period(Integer rental_period) {
-		this.rental_period = rental_period;
+	public void setRentalPeriod(Integer rentalPeriod) {
+		this.rentalPeriod = rentalPeriod;
 	}
-	public Date getDecorating_time() {
-		return decorating_time;
+	public Date getDecoratingTime() {
+		return decoratingTime;
 	}
-	public void setDecorating_time(Date decorating_time) {
-		this.decorating_time = decorating_time;
+	public void setDecoratingTime(Date decoratingTime) {
+		this.decoratingTime = decoratingTime;
 	}
-	public String getManager_name() {
-		return manager_name;
+	public String getManagerName() {
+		return managerName;
 	}
-	public void setManager_name(String manager_name) {
-		this.manager_name = manager_name;
+	public void setManagerName(String managerName) {
+		this.managerName = managerName;
 	}
-	public String getManager_phone() {
-		return manager_phone;
+	public String getManagerPhone() {
+		return managerPhone;
 	}
-	public void setManager_phone(String manager_phone) {
-		this.manager_phone = manager_phone;
+	public void setManagerPhone(String managerPhone) {
+		this.managerPhone = managerPhone;
 	}
-	public Double getBrokerage_fee() {
-		return brokerage_fee;
+	public Double getBrokerageFee() {
+		return brokerageFee;
 	}
-	public void setBrokerage_fee(Double brokerage_fee) {
-		this.brokerage_fee = brokerage_fee;
+	public void setBrokerageFee(Double brokerageFee) {
+		this.brokerageFee = brokerageFee;
 	}
 	public String getNote() {
 		return note;
@@ -173,8 +171,7 @@ public class BuildingEntity {
 	public void setNote(String note) {
 		this.note = note;
 	}
+
 	
-	
-	
-	
+
 }

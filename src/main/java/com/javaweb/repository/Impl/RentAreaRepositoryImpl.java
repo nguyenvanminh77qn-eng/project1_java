@@ -18,7 +18,7 @@ public class RentAreaRepositoryImpl implements RentAreaRepository {
 	@Override
 	public List<RentAreaEntity> findByBuildingId(String id) {
 		List<RentAreaEntity> list = new ArrayList<>();
-		String sql = "SELECT * FROM  rentarea WHERE building_id = '"+ id+"'; ";
+		String sql = "SELECT * FROM  rentarea WHERE buildingId = '"+ id+"'; ";
 		try(Connection conn = ConnectionJDBCUtil.getConnection();
 			Statement st = conn.createStatement();
 			ResultSet result = st.executeQuery(sql);){
@@ -26,7 +26,7 @@ public class RentAreaRepositoryImpl implements RentAreaRepository {
 				RentAreaEntity rentArea = new RentAreaEntity();
 				rentArea.setId(result.getString("id"));
 				rentArea.setValue(result.getDouble("value"));
-				rentArea.setBuildingId(result.getString("building_id"));
+				rentArea.setBuildingId(result.getString("buildingId"));
 				list.add(rentArea);
 			}
 		}catch(SQLException ex) {
