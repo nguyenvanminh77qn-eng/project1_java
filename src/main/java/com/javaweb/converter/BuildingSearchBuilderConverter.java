@@ -21,7 +21,7 @@ public class BuildingSearchBuilderConverter {
 																						.setRentAreaFrom(mapUtil.getObject(params, "rentAreaFrom", Double.class))
 																						.setRentAreaTo(mapUtil.getObject(params, "rentAreaTo", Double.class))
 																						.setRank(mapUtil.getObject(params, "rank", Integer.class))
-																						.setRentPriceFrom(mapUtil.getObject(params, "rentPriceForm", Double.class))
+																						.setRentPriceFrom(mapUtil.getObject(params, "rentPriceFrom", Double.class))
 																						.setRentPriceTo(mapUtil.getObject(params, "rentPriceTo", Double.class))
 																						.setRoad(mapUtil.getObject(params, "road", String.class))
 																						.setWard(mapUtil.getObject(params, "ward", String.class))

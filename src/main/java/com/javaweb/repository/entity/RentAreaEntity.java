@@ -1,9 +1,24 @@
 package com.javaweb.repository.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="rentarea")
 public class RentAreaEntity {
+	@Id
 	private String id;
+	
+	@Column(name="value")
 	private Double value;
-	private String buildingId;
+	
+	@ManyToOne
+	@JoinColumn(name="buildingId")
+	private BuildingEntity building;
 	
 	public String getId() {
 		return id;
@@ -17,12 +32,14 @@ public class RentAreaEntity {
 	public void setValue(Double value) {
 		this.value = value;
 	}
-	public String getBuildingId() {
-		return buildingId;
+	public BuildingEntity getBuilding() {
+		return building;
 	}
-	public void setBuildingId(String buildingId) {
-		this.buildingId = buildingId;
+	public void setBuilding(BuildingEntity building) {
+		this.building = building;
 	}
+	
+	
 	
 	
 }

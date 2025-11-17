@@ -14,6 +14,7 @@ import com.javaweb.builder.BuildingSearchBuilder;
 import com.javaweb.converter.BuildingDTOConverter;
 import com.javaweb.converter.BuildingSearchBuilderConverter;
 import com.javaweb.model.BuildingDTO;
+import com.javaweb.model.BuildingRequestDTO;
 import com.javaweb.repository.BuildingRepository;
 import com.javaweb.repository.DistrictRepository;
 import com.javaweb.repository.RentAreaRepository;
@@ -47,4 +48,20 @@ public class BuildingServiceImpl implements BuildingService{
 	}
 		return list;
 }
+	@Override
+	public void addBuilding(BuildingRequestDTO buildingRequestDTO) {
+		// TODO Auto-generated method stub
+		buildingRepository.addBuilding(buildingRequestDTO);
+		
+	}
+	@Override
+	public void deleteById(String id) {
+		buildingRepository.deleteById(id);
+		
+	}
+	@Override
+	public void updateBuilding(BuildingRequestDTO building) {
+		buildingRepository.updateBuilding(building);
+		
+	}
 	}
